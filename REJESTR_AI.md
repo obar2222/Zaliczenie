@@ -4,9 +4,22 @@ Każde użycie narzędzia AI (czat, asystent w edytorze) zapisz jako osobny wpis
 się nie liczy. Wymagane: co najmniej 8 kompletnych wpisów, w tym co najmniej 2 z decyzją „zmienione” albo „odrzucone”.
 Prompty kopiuj dosłownie. Na obronie możesz zostać poproszony o pokazanie rozmowy.
 
-## Wpis 1 — 2026-11-21 (przykład formatu; zastąp własnym)
-**Cel:** chciałem sprawdzić, jak wczytać CSV z przecinkiem dziesiętnym w pandas.
-**Prompt:** „Jak w pandas wczytać plik CSV, w którym separatorem jest średnik, a liczby mają przecinek dziesiętny?”
-**Odpowiedź AI (skrót):** pd.read_csv(plik, sep=";", decimal=",").
-**Jak sprawdziłem:** po wczytaniu df.dtypes pokazało float64 w kolumnach kwot; suma kolumny zgadza się z sumą w arkuszu (sprawdziłem 10 wierszy).
+## Wpis 1 — 2026-12-14
+**Cel:** przygotowanie PLAN.md oraz sekcji 1–2 notatnika (wczytanie danych, kontrola jakości, punkty kontrolne).
+**Prompt:** „dobra więc chciałbym żebyś mi to zrobił tylko zasada jest taka że bedziemy robić po 1/4 zadania czyli rzokładamy na 4 dni” (z dołączonymi plikami zadania: OPIS_DANYCH.md, historia.csv, aktualni.csv, szablony).
+**Odpowiedź AI (skrót):** Claude napisał PLAN.md i komórki sekcji 1–2: ujednolicenie etykiety tak/nie/1/0, podział opłat > 1000 przez 100 (grosze), puste dni_do_konca_umowy uznane za umowę nieokreśloną (9999 + flaga), wyłączenie kolumny kontakt_dzial_utrzyman jako przecieku, punkty kontrolne 4000 / 18,4 / 64,89.
+**Jak sprawdziłem:** uruchomiłem notatnik od początku (Restart & Run All) bez błędów; sprawdz_repo.py pokazał OK dla hipotez, wykonania notatnika i punktów kontrolnych; wartości etykiety odszedl sprawdziłem osobno (wpis 3), opłaty w groszach sprawdzam w Excelu (wpis 2).
 **Decyzja:** przyjęte.
+
+## Wpis 2 — 2026-12-14
+**Cel:** zrozumieć i uzasadnić decyzję, że opłaty 7920 i 9900 w pakiecie L to grosze, oraz dowiedzieć się, jak to sprawdzić samodzielnie w Excelu.
+**Prompt:** „W danych abonentów internetu pakiet L ma opłaty 79,2 i 99,0 zł, ale część wierszy ma 7920 i 9900. Skąd wiadomo, że to grosze, a nie błąd wpisu albo inna stawka? Jak mogę to sprawdzić sam w Excelu?”
+**Odpowiedź AI (skrót):** AI podało 5 poszlak za groszami: wartości to dokładnie 100 × istniejące ceny L (92 wiersze 7920, 312 wierszy 9900); proporcja tańszej ceny jest taka sama w obu grupach (ok. 22,5%); staż, awarie, zgłoszenia i odsetek odejść są podobne; problem występuje tylko w pakiecie L i tylko w historii; ceny tworzą siatkę „pełna i −20%”, do której pasują dopiero po podzieleniu przez 100. Zaproponowało tabelę przestawną pakiet × opłata i kolumnę pomocniczą =C2>1000 w Excelu.
+**Jak sprawdziłem:** [UZUPEŁNIJ]
+**Decyzja:** [UZUPEŁNIJ]
+## Wpis 3 — 2026-12-14
+**Cel:** zrozumieć, dlaczego kolumna odszedl wczytuje się jako tekst, i sprawdzić, jakie wartości w niej są, zanim policzę odsetek odejść.
+**Prompt:** „Plik CSV ma separator średnik, przecinek dziesiętny i kodowanie UTF-8. Po wczytaniu w pandas kolumna odszedl ma typ object zamiast int. Co to oznacza i jak sprawdzić, jakie wartości w niej są?”
+**Odpowiedź AI (skrót):** Typ tekstowy oznacza, że w kolumnie są wartości nieliczbowe; separator i kodowanie nie mają z tym związku. AI zaproponowało value_counts(dropna=False) i podało 4 wartości (nie 1675, 0 1589, tak 374, 1 362) bez braków; przed liczeniem trzeba zamienić tak→1, nie→0. Dodało, że w nowszym pandas typ może się nazywać str zamiast object.
+**Jak sprawdziłem:** uruchomiłem w notatniku historia_raw["odszedl"].value_counts(dropna=False): wyszło nie 1675, 0 1589, tak 374, 1 362 (razem 4000, bez NaN), tak jak podało AI. W wyniku dtypes kolumna odszedl ma u mnie typ str (pandas 3), nie object.
+**Decyzja:** zmienione – wyjaśnienie przyjąłem, ale poprawiłem w notatniku opis w sekcji 1: zamiast „typ object” jest „typ tekstowy (str w pandas 3, object w starszych wersjach)”, bo tak pokazuje moja wersja pandas.
