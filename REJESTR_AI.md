@@ -15,8 +15,8 @@ Prompty kopiuj dosłownie. Na obronie możesz zostać poproszony o pokazanie roz
 **Cel:** zrozumieć i uzasadnić decyzję, że opłaty 7920 i 9900 w pakiecie L to grosze, oraz dowiedzieć się, jak to sprawdzić samodzielnie w Excelu.
 **Prompt:** „W danych abonentów internetu pakiet L ma opłaty 79,2 i 99,0 zł, ale część wierszy ma 7920 i 9900. Skąd wiadomo, że to grosze, a nie błąd wpisu albo inna stawka? Jak mogę to sprawdzić sam w Excelu?”
 **Odpowiedź AI (skrót):** AI podało 5 poszlak za groszami: wartości to dokładnie 100 × istniejące ceny L (92 wiersze 7920, 312 wierszy 9900); proporcja tańszej ceny jest taka sama w obu grupach (ok. 22,5%); staż, awarie, zgłoszenia i odsetek odejść są podobne; problem występuje tylko w pakiecie L i tylko w historii; ceny tworzą siatkę „pełna i −20%”, do której pasują dopiero po podzieleniu przez 100. Zaproponowało tabelę przestawną pakiet × opłata i kolumnę pomocniczą =C2>1000 w Excelu.
-**Jak sprawdziłem:** [UZUPEŁNIJ]
-**Decyzja:** [UZUPEŁNIJ]
+**Jak sprawdziłem:** otworzyłem historia.csv w Excelu i zrobiłem tabelę przestawną pakiet × oplata_mies_zl (licznik id_abonenta): 7920 (92 wiersze) i 9900 (312 wierszy) występują tylko w pakiecie L, razem 404; w L poza nimi są tylko 79,2 (94) i 99 (324), a S i M mają wyłącznie normalne ceny – zgodnie z odpowiedzią AI.
+**Decyzja:** zmienione – dzielenie opłat > 1000 przez 100 zostaje, ale dodałem w notatniku (sekcja 2.4) porównanie stażu, awarii, zgłoszeń i odsetka odejść dla obu grup pakietu L jako dodatkowe uzasadnienie, że to ta sama grupa klientów zapisana w groszach.
 ## Wpis 3 — 2026-12-14
 **Cel:** zrozumieć, dlaczego kolumna odszedl wczytuje się jako tekst, i sprawdzić, jakie wartości w niej są, zanim policzę odsetek odejść.
 **Prompt:** „Plik CSV ma separator średnik, przecinek dziesiętny i kodowanie UTF-8. Po wczytaniu w pandas kolumna odszedl ma typ object zamiast int. Co to oznacza i jak sprawdzić, jakie wartości w niej są?”
