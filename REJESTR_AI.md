@@ -37,3 +37,10 @@ Prompty kopiuj dosłownie. Na obronie możesz zostać poproszony o pokazanie roz
 **Odpowiedź AI (skrót):** Komórka łączy próbkę z historia_raw i historia (merge po id_abonenta z sufiksami _przed/_po), ustawia kolumny parami, dodaje informację, czy wiersz został po czyszczeniu, i wyświetla tabelę w transpozycji (8 abonentów w kolumnach). AI podało, że _po musi się zgadzać z kolumnami „po czyszczeniu” w rachunek_reczny.xlsx.
 **Jak sprawdziłem:** uruchomiłem komórkę w notatniku i porównałem tabelę z moim rachunek_reczny.xlsx wiersz po wierszu: dla wszystkich 8 id opłata, awarie i odszedl po czyszczeniu są takie same (K12710 i K12828: 7920 → 79,2; „nie” → 0), a każdy wiersz ma w_historii_po = tak, czyli nic nie zostało usunięte.
 **Decyzja:** przyjęte – komórkę wkleiłem bez zmian do sekcji „Rachunek ręczny” i dopisałem pod nią wniosek z porównania.
+
+## Wpis 6 — 2026-12-15
+**Cel:** ustalić, których kolumn wolno użyć w modelu, czyli które są znane w dniu decyzji (wymagany element raportu).
+**Prompt:** „Przewiduję, czy abonent odejdzie w ciągu 6 miesięcy; decyzję o rabacie podejmuję dziś dla obecnych abonentów. Które kolumny wolno użyć w modelu: pakiet, oplata_mies_zl, umowa, dni_do_konca_umowy, staz_mies, awarie_6m, zgloszenia_6m, kontakt_dzial_utrzyman? Uzasadnij każdą.”
+**Odpowiedź AI (skrót):** 7 z 8 kolumn wolno użyć; kontakt_dzial_utrzyman to przeciek (87,8% odejść przy 1, 3,3% przy 0, w aktualnych same zera). Puste dni_do_konca_umowy to umowy nieokreślone – AI zaproponowało wpisać −1. awarie_6m i zgloszenia_6m tylko przy założeniu, że dotyczą 6 mies. przed decyzją (podobne średnie w historii i aktualnych).
+**Jak sprawdziłem:** w notatniku w sekcji 2.6 odczytałem: przy kontakcie = 1 odeszło 87,8%, przy 0 – 3,3%; w aktualni.csv rozkład kontaktu to {0: 2000}, czyli zgadza się z odpowiedzią AI i z moją wcześniejszą decyzją o przecieku.
+**Decyzja:** zmienione – listę cech przyjąłem, ale zamiast proponowanego −1 zostawiłem 9999 dla umów nieokreślonych (dla drzewa działa tak samo, a czyta się jak „brak końca umowy”, nie „umowa skończona”); założenie o oknie 6 mies. dla awarii i zgłoszeń dopisałem w tabeli cech w sekcji 3.1.
