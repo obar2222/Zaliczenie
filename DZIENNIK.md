@@ -20,3 +20,9 @@ Nagłówek wpisu to data w formacie RRRR-MM-DD.
 - Odkryłem: najlepsze max_depth = 6 (AUC w CV 0,704), ale głębokości 5–8 dają prawie to samo; próg zależy od opłaty (0,709 przy 39,2 zł, 0,281 przy 99 zł); na teście drzewo daje +1128 zł, model naiwny +798 zł, a rabat dla wszystkich −53 565 zł.
 - Problem / pytanie: moje wyniki różnią się od tych, które podało AI, bo koduję umowy nieokreślone jako 9999 – sprawdziłem, że kolejność strategii jest ta sama, a pierwszy podział drzewa jest czytelniejszy.
 - Następny krok: zastosować drzewo do aktualnych abonentów, zapisać decyzja.csv z szacowanym zyskiem w zł, dopisać ograniczenia i ostatni raz sprawdzić repo przed obroną.
+
+## 2026-12-17
+- Zrobiłem: zastosowałem drzewo (dotrenowane na całej historii) do 2000 aktualnych abonentów, zapisałem wyniki/decyzja.csv (221 id), dodałem korektę szacunku zysku z testu, podsumowanie decyzji (sekcja 4) i ograniczenia z trzema sprawdzeniami na danych (sekcja 5).
+- Odkryłem: model szacuje 7 013 zł zysku, ale na teście przeszacował zysk ok. 4-krotnie, więc realnie to ok. 1 700 zł; przedział zysku na teście jest szeroki (−1 359 … +3 610 zł), a liczba rabatów mocno zależy od założonej skuteczności (90–294).
+- Problem / pytanie: zysk z akcji nie jest pewny – na obronie podam zakres i powiem, że najlepiej zacząć od pilotażu A/B.
+- Następny krok: obrona – przejrzeć rachunek ręczny (8 wierszy), progi i rejestr AI.
